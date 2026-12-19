@@ -1,24 +1,62 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GenderGuard Launcher</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenderGuard Launcher</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="phone">
+
+  <div class="status">
+    <span>9:41</span>
+    <span>● ● ●  WiFi  85%</span>
+  </div>
+
   <header>
-    <h1>GenderGuard</h1>
-    <p>Your Digital Safety Launcher</p>
+    <p id="date">Welcome</p>
+    <h1 id="clock">09:41</h1>
+    <p>Welcome to your safe space.</p>
   </header>
 
-  <main>
-    <h2>Message Safety Checker</h2>
-    <textarea id="message" placeholder="Enter a message..."></textarea>
-    <button onclick="checkMessage()">Check Safety</button>
-    <p id="result">Ready to protect your digital space.</p>
-  </main>
+  <div class="search">
+    <span>⌕</span>
+    <input type="text" placeholder="Search your apps...">
+  </div>
 
-  <script src="script.js"></script>
+  <section class="safety">
+    <div>
+      <span class="shield">🛡️</span>
+      <h2>Digital Safety</h2>
+      <p>Your safety matters.</p>
+    </div>
+    <span class="active">PROTECTED</span>
+  </section>
+
+  <h3>Applications</h3>
+
+  <div class="apps">
+    <button onclick="openApp('Messages')">💬<span>Messages</span></button>
+    <button onclick="openApp('Gallery')">🖼️<span>Gallery</span></button>
+    <button onclick="openApp('Browser')">🌐<span>Browser</span></button>
+    <button onclick="openApp('Music')">🎵<span>Music</span></button>
+    <button onclick="openApp('Safety Center')">🛡️<span>Safety</span></button>
+    <button onclick="openApp('Settings')">⚙️<span>Settings</span></button>
+    <button onclick="openApp('Calendar')">📅<span>Calendar</span></button>
+    <button onclick="openApp('Camera')">📷<span>Camera</span></button>
+  </div>
+
+  <section class="bottom">
+    <p>GENDERGUARD</p>
+    <small>Independent safety companion</small>
+  </section>
+
+  <div id="popup" class="popup"></div>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
