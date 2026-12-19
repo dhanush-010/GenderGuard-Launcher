@@ -1,32 +1,42 @@
-function checkMessage() {
-  const message = document
-    .getElementById("message")
-    .value.toLowerCase();
+ function updateClock() {
+  const now = new Date();
 
-  const harmfulWords = [
-    "idiot",
-    "stupid",
-    "worthless",
-    "loser",
-    "ugly"
-  ];
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
 
-  const result = document.getElementById("result");
-
-  if (!message.trim()) {
-    result.textContent = "Please enter a message.";
-    return;
-  }
-
-  const detected = harmfulWords.some(word =>
-    message.includes(word)
-  );
-
-  if (detected) {
-    result.textContent =
-      "⚠️ Warning: Potentially harmful language detected!";
-  } else {
-    result.textContent =
-      "✓ No listed harmful words detected.";
-  }
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
 }
+
+updateClock();
+setInterval(updateClock, 1000);
+
+function openApp(name) {
+  const popup = document.getElementById("popup");
+
+  popup.style.display = "block";
+  popup.textContent = name + " app selected.";
+
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 2500);
+}
+
+const search = document.querySelector(".search input");
+
+search.addEventListener("input", function () {
+  const value = this.value.toLowerCase();
+
+  document.querySelectorAll(".apps button").forEach(app => {
+    const name = app.textContent.toLowerCase();
+    app.style.display = name.includes(value) ? "flex" : "none";
+  });
+});
